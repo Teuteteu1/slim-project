@@ -1,0 +1,22 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    {% if person is empty %}
+        <h1>O usuário passado não foi encontrado</h1>
+    {% else %}
+        <h1>Olá {{ person[0].nome }}</h1>
+        <p>{{ person[0].email }}</p>
+        <p>{{ person[0].telefone }}</p>
+        <p>{{ person[0].id }}</p>
+    {% endif %}
+    
+</body>
+</html>

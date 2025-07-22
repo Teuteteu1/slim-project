@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cadastro de Usuário</title>
+</head>
+<body>
+    <h1>Cadastro de Usuário</h1>
+    <form method="POST" action="/register">
+        <label>Nome:<br />
+            <input type="text" name="nome" required maxlength="100" />
+        </label><br /><br />
+
+        <label>Email:<br />
+            <input type="email" name="email" required maxlength="100" />
+        </label><br /><br />
+
+        <label>Telefone:<br />
+            <input type="text" name="telefone" maxlength="20" />
+        </label><br /><br />
+
+        <button type="submit">Cadastrar</button>
+    </form>
+</body>
+</html>
