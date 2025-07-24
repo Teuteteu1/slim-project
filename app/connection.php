@@ -26,7 +26,6 @@
         public function getConnection(): PDO{
             $dsn = "mysql:host={$this->host};dbname={$this->db};charset={$this->charset}";
              $options = [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // erros lançam exceções
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       // fetch padrão como array associativo
                 PDO::ATTR_EMULATE_PREPARES   => false,                  // usar prepared statements nativos
             ];

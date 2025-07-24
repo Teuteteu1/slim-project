@@ -48,6 +48,42 @@ class HomeController{
     }
 
     public function register(Request $request, Response $response) {
+        $twig = $this->twig;
+        $data = [
+            'nome'      => $_POST['nome'],
+            'senha'     => $_POST['senha'],
+            'email'     => $_POST['email'],
+            'telefone'  => $_POST['telefone'],
+        ];
+        $validator = require __DIR__ . '/../helpers/UserValidator.php';
+        $data = $validator($data);
+        if ($data['nome'] === false) {
+            return $response->withHeader('Location', '/?erro=nome_invalido')->withStatus(303);
+        }
+
+        if ($data['email'] === false) {
+            return $response->withHeader('Location', '/?erro=email_invalido')->withStatus(303);
+        }
+
+        if ($data['senha'] === false) {
+            return $response->withHeader('Location', '/?erro=senha_invalida')->withStatus(303);
+        }
+
+        if ($data['telefone'] === false) {
+            return $response->withHeader('Location', '/?erro=telefone_invalido')->withStatus(303);
+        }
+        $data['senha'] = password_hash($data['senha'], PASSWORD_DEFAULT);
+            $return = $this->model->create($data);
+            if($return !== false){
+                $id = $return;
+                return $response->withHeader('Location', "/find/{$id}")->withStatus(303);
+            } else{
+                return $response->withHeader('Location', "/")->withStatus(400);
+            }
+            // $view = $twig->fromRequest($request);
+    }
+
+    public function login(Request $request, Response $response) {
             $data = [
                 "nome"     => $_POST['nome'],
                 "email"    => $_POST['email'],
@@ -55,7 +91,7 @@ class HomeController{
             ];
             $id = $this->model->create($data);
             $twig = $this->twig;
-            $view = $twig->fromRequest($request);
-            return $view->render($response, 'home.html.twig', ['name' => $id]);
+            // $view = $twig->fromRequest($request);
+            return $response->withHeader('Location', "/find/{$id}")->withStatus(303);
     }
 }

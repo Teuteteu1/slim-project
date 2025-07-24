@@ -20,10 +20,11 @@ class User{
     public function all(){
         $sql = "SELECT * FROM {$this->table}";
         $stmt = $this->pdo->prepare($sql);
-        if($stmt->execute()){
+        try{
+            $stmt->execute();
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        }else {
-            throw new \Exception("Erro na execução");
+        }catch(\PDOException $e) {
+            return false;
         };
 
     }
@@ -31,10 +32,11 @@ class User{
     public function findBy(string $column, string $value){
         $sql = "SELECT * FROM {$this->table} WHERE {$column} = ?";
         $stmt = $this->pdo->prepare($sql);
-        if($stmt->execute([$value])){
+        try{
+            $stmt->execute([$value]);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        }else {
-            throw new \Exception("Erro na execução");
+        }catch(\PDOException $e) {
+            return false;
         };
             
     }
@@ -42,10 +44,11 @@ class User{
     public function find(int $id){
         $sql = "SELECT * FROM {$this->table} WHERE id = ?";
         $stmt = $this->pdo->prepare($sql);
-        if($stmt->execute([$id])){
+        try{
+            $stmt->execute([$id]);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        }else {
-            throw new \Exception("Erro na execução");
+        }catch(\PDOException $e) {
+            return false;
         };
             
     }
@@ -59,10 +62,11 @@ class User{
         
         $sql = "INSERT INTO {$this->table} ({$columns}) VALUES ({$placeholders})";
         $stmt = $this->pdo->prepare($sql);
-        if($stmt->execute($values)){
+        try {
+            $stmt->execute($values);
             return $this->pdo->lastInsertId();
-        }else {
-            throw new \Exception("Erro na execução");
+        } catch (\PDOException $e) {
+            return false;
         }
         
     }
@@ -75,10 +79,11 @@ class User{
         $stmt = $this->pdo->prepare($sql);
         // Reatribuição de values
         $values = array_merge($values, [$id]);
-        if($stmt->execute($values)){
+        try{
+            $stmt->execute($values);
             return true;
-        } else{
-            throw new \Exception("Erro na execução");
+        } catch(\PDOException $e){
+            return false;
         }
 
     }
@@ -86,10 +91,11 @@ class User{
     public function delete(int $id){
         $sql = "DELETE FROM {$this->table} WHERE id = ?";
         $stmt = $this->pdo->prepare($sql);
-        if($stmt->execute([$id])){
+        try{
+            $stmt->execute([$id]);
             return true;
-        } else{
-            throw new \Exception("Erro na execução");            
+        } catch(\PDOException){
+            return false;
         }
     }
 }   

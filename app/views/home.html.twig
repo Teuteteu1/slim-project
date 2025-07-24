@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +6,9 @@
     <title>Document</title>
 </head>
 <body>
-
-    {% if person is empty %}
+    {% if person is not defined %}
+    <h1> Olá, usuário </h1>
+    {% elseif person is empty %}
         <h1>O usuário passado não foi encontrado</h1>
     {% else %}
         <h1>Olá {{ person[0].nome }}</h1>
