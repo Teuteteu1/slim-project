@@ -5,7 +5,7 @@ declare(strict_types=1);
 session_start();
 
 require __DIR__ . '/../vendor/autoload.php';
-
+// Antes que fale algo eu não pude usar di(não perunte porque)
 use Slim\Factory\AppFactory;
 use Slim\Views\TwigMiddleware;
 use App\Database\Connection;
@@ -32,8 +32,11 @@ try {
 $createControllers = require __DIR__ . '/../app/createControllers.php';
 $controllers = $createControllers($twig, $pdo);
 
+$middleware = require __DIR__ . '/../app/middleware.php';
+$middleware = $middleware($pdo);
+
 $routes = require __DIR__ .  '/../app/routes.php';
-$routes($app, $controllers);
+$routes($app, $controllers, $middleware);
 
 
 $app->run();

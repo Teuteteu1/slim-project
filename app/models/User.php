@@ -9,11 +9,13 @@ use PDO;
 class User{
     private PDO $pdo;
     private string $table;
+    private array $allowedColumns;
     
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
         $this->table = 'users';
+        $this->allowedColumns = ['nome', 'email', 'telefone'];
         
     }
 
@@ -30,6 +32,7 @@ class User{
     }
     
     public function findBy(string $column, string $value){
+        if(!in_array($column, $this->allowedColumns)) return ['error' => 'Parâmetro inválido'];
         $sql = "SELECT * FROM {$this->table} WHERE {$column} = ?";
         $stmt = $this->pdo->prepare($sql);
         try{
@@ -64,7 +67,7 @@ class User{
         $stmt = $this->pdo->prepare($sql);
         try {
             $stmt->execute($values);
-            return $this->pdo->lastInsertId();
+            return (int) $this->pdo->lastInsertId();
         } catch (\PDOException $e) {
             return false;
         }

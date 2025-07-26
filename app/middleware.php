@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use src\Application\Middleware\ExampleMiddleware;
 
-return
-    [
-       'Example' => ExampleMiddleware::class,
-    ];
- 
+return function (PDO $pdo){
+   return
+       [
+          'Example' => new ExampleMiddleware($pdo),
+       ];
+    
+};
