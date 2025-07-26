@@ -7,7 +7,7 @@ use Slim\App;
 
 return function(App $app, Array $controllers, Array $middleware){
     $app->get('/', [$controllers['home'], 'index']);
-    $app->get('/find[/{id}]', [$controllers['home'], 'find'])->add([$middleware['Example'], 'isLogged']);
+    $app->get('/find[/{id}]', [$controllers['home'], 'find'])->add([$middleware['Session'], 'isLogged']);
     
         $app->get('/register', [$controllers['home'], 'registerInput']);
         $app->post('/register', [$controllers['home'], 'register']);

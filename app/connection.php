@@ -29,9 +29,13 @@
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       // fetch padrão como array associativo
                 PDO::ATTR_EMULATE_PREPARES   => false,                  // usar prepared statements nativos
             ];
-
-
                 $pdo = new PDO($dsn, $this->user, $this->pass, $options);
                 return $pdo;
+        }
+
+        public function testConnection(PDO $pdo){
+            $sql = "SELECT 1";
+            $result = $pdo->query($sql);
+            return $result;
         }
 }
