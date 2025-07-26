@@ -19,7 +19,7 @@ class UserValidator{
     }
     public function validarLogin($data){
         $email = $this->validarEmail($data['email']);
-        return $email === true;
+        return $email;
     }
 
     protected function validarEmail($email){

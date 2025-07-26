@@ -15,9 +15,11 @@ return function(App $app, Array $controllers, Array $middleware){
         $app->get('/login', [$controllers['home'], 'loginInput']);
         $app->post('/login', [$controllers['home'], 'login']);
 
+        $app->get('/logout', [$controllers['home'], 'logout']);
+
         $app->get('/checksession', [$controllers['home'], 'checkSession']);
 
-
-    $app->get('/test', [$controllers['home'], 'email']);
+        $app->get('/email', [$controllers['home'], 'email']);
+        $app->post('/email', [$controllers['home'], 'emailSend']);
 
 };

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar e-mails</title>
+</head>
+<body>
+    <p>{{ msg }}</p>
+    <form action="/email" method="post">
+        <select name="user" id="user">
+        {% for user in users %}
+            <option value="{{ user.id }}">{{ user.nome }}</option>
+        {% endfor %}
+        </select>
+        <label>
+            Assunto:
+            <input type="text" name="assunto" required>
+        </label><br>
+        <label>
+            Conteúdo:
+            <textarea name="conteudo" required></textarea>
+        </label><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>

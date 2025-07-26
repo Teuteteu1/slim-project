@@ -26,18 +26,15 @@ class Mailer{
         $this->mailer = $mailer;
     }
 
-    public function send(string $endereco, string $usuario, string $conteudo){
+    public function send(string $usuario, string $endereco, string $assunto, string $conteudo){
         try {
-            // Config SMTP
             $mailer = $this->mailer;
-
-
             // Destinatário e remetente
             $mailer->setFrom('emaildeteste40028922@gmail.com', 'Destinatário');
             $mailer->addAddress($endereco, $usuario);
 
             // Conteúdo
-            $mailer->Subject = 'Assunto';
+            $mailer->Subject = $assunto;
             $mailer->Body    = $conteudo;
             $mailer->AltBody = 'Mensagem em texto simples';
 
