@@ -14,6 +14,13 @@ use App\Models\User;
 
 class SessionMiddleware implements Middleware{
 
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo)
+    {
+        $this->pdo = $pdo;
+    }
+
     public function isLogged(?Request $request = null, ?RequestHandler $handler = null): ResponseInterface
     {
         if(!isset($_SESSION['user_id'])){
@@ -25,8 +32,7 @@ class SessionMiddleware implements Middleware{
     public function isAllowed(Request $request, RequestHandler $handler): ResponseInterface
     {
         if(isset($_SESSION['user_id'])){
-            $pdo = $request->getAttribute('pdo');
-            $usuario = (new User($pdo))->find($_SESSION['user_id']);
+            $usuario = (new User($this->pdo))->find($_SESSION['user_id']);
             if($usuario !== false){
                 if($usuario['nivel'] == 0){
                     // Caso ele não tenha nível o suficiente
