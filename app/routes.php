@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 use Slim\App;
+use App\Controllers\HomeController;
 
 
-
-return function(App $app, Array $controllers, Array $middleware){
-    $app->get('/', [$controllers['home'], 'index']);
-    $app->get('/find[/{id}]', [$controllers['home'], 'find'])->add([$middleware['Session'], 'isLogged']);
+return function(App $app, ?Array $middleware = null){
+    $app->get('/', [HomeController::class, 'index']);
+    $app->get('/find/[{id}]', [HomeController::class, 'find']);
     
-        $app->get('/register', [$controllers['home'], 'registerInput']);
-        $app->post('/register', [$controllers['home'], 'register']);
+        $app->get('/register', [HomeController::class, 'registerInput']);
+        $app->post('/register', [HomeController::class, 'register']);
 
-        $app->get('/login', [$controllers['home'], 'loginInput']);
-        $app->post('/login', [$controllers['home'], 'login']);
+        $app->get('/login', [HomeController::class, 'loginInput']);
+        $app->post('/login', [HomeController::class, 'login']);
 
-        $app->get('/logout', [$controllers['home'], 'logout']);
+        $app->get('/logout', [HomeController::class, 'logout']);
 
-        $app->get('/checksession', [$controllers['home'], 'checkSession']);
+        $app->get('/checksession', [HomeController::class, 'checkSession']);
 
-        $app->get('/email', [$controllers['home'], 'email']);
-        $app->post('/email', [$controllers['home'], 'emailSend']);
+        $app->get('/email', [HomeController::class, 'email']);
+        $app->post('/email', [HomeController::class, 'emailSend']);
 
 };

@@ -36,6 +36,9 @@ class HomeController{
         if(!isset($args['id'])){
             $response->getBody()->write('Parâmetro não fornecido');
             return $response;
+        } else if(!is_numeric($args['id'])){
+            $response->getBody()->write('Formato de parâmetro não compatível');
+            return $response;   
         }
         
 

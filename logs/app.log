@@ -1,0 +1,38 @@
+[2025-08-02T20:27:59.807416+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"be27414"}
+[2025-08-02T20:28:09.324915+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"abffd92"}
+[2025-08-02T20:44:30.173384+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"f765a92"}
+[2025-08-02T20:49:56.629011+02:00] Slim-app.CRITICAL: Erro ao conectar ao banco de dados: SQLSTATE[HY000] [2019] Unknown character set {"exception":"[object] (PDOException(code: 2019): SQLSTATE[HY000] [2019] Unknown character set at C:\\xampp\\htdocs\\designer-project\\app\\database\\connection.php:31)"} {"uid":"fa5cd0d"}
+[2025-08-02T20:49:57.569339+02:00] Slim-app.CRITICAL: Erro ao conectar ao banco de dados: SQLSTATE[HY000] [2019] Unknown character set {"exception":"[object] (PDOException(code: 2019): SQLSTATE[HY000] [2019] Unknown character set at C:\\xampp\\htdocs\\designer-project\\app\\database\\connection.php:31)"} {"uid":"a02deea"}
+[2025-08-02T20:51:07.164431+02:00] Slim-app.CRITICAL: Erro ao conectar ao banco de dados: SQLSTATE[HY000] [2019] Unknown character set {"exception":"[object] (PDOException(code: 2019): SQLSTATE[HY000] [2019] Unknown character set at C:\\xampp\\htdocs\\designer-project\\app\\database\\connection.php:31)"} {"uid":"9633d00"}
+[2025-08-02T20:51:34.933748+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"d72bb8f"}
+[2025-08-02T20:51:37.718130+02:00] Slim-app.CRITICAL: Erro ao conectar ao banco de dados: SQLSTATE[HY000] [2019] Unknown character set {"exception":"[object] (PDOException(code: 2019): SQLSTATE[HY000] [2019] Unknown character set at C:\\xampp\\htdocs\\designer-project\\app\\database\\connection.php:31)"} {"uid":"9eda489"}
+[2025-08-02T20:51:41.527835+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"0f45ae6"}
+[2025-08-02T20:52:17.655502+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"476f861"}
+[2025-08-02T22:33:10.607625+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"bb56a78"}
+[2025-08-02T22:33:16.220031+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"789cd1c"}
+[2025-08-02T22:33:16.928383+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"ae0716f"}
+[2025-08-02T22:33:37.409692+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"85aca0f"}
+[2025-08-02T22:33:48.987226+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"6d63800"}
+[2025-08-02T22:34:04.537167+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"13f63a6"}
+[2025-08-02T22:45:32.270375+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"845590d"}
+[2025-08-02T22:46:15.448106+02:00] Slim-app.CRITICAL: Erro ao conectar ao banco de dados: SQLSTATE[HY000] [2002] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente {"exception":"[object] (PDOException(code: 2002): SQLSTATE[HY000] [2002] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente at C:\\xampp\\htdocs\\designer-project\\app\\database\\connection.php:31)"} {"uid":"832557e"}
+[2025-08-02T22:46:44.201796+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"2ea513a"}
+[2025-08-02T22:49:09.489339+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"a878121"}
+[2025-08-02T22:49:17.099996+02:00] Slim-app.CRITICAL: Erro ao conectar ao banco de dados: SQLSTATE[HY000] [2002] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente {"exception":"[object] (PDOException(code: 2002): SQLSTATE[HY000] [2002] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente at C:\\xampp\\htdocs\\designer-project\\app\\database\\connection.php:31)"} {"uid":"bde14ee"}
+[2025-08-02T22:49:36.063695+02:00] Slim-app.CRITICAL: Erro ao conectar ao banco de dados: SQLSTATE[HY000] [2002] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente {"exception":"[object] (PDOException(code: 2002): SQLSTATE[HY000] [2002] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente at C:\\xampp\\htdocs\\designer-project\\app\\database\\connection.php:31)"} {"uid":"e8a7419"}
+[2025-08-02T22:49:43.509454+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"7c6e398"}
+[2025-08-03T01:33:50.942669+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"d7db646"}
+[2025-08-03T01:33:55.879786+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"87ab039"}
+[2025-08-03T01:33:57.943487+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"7acc9a3"}
+[2025-08-03T01:41:35.208785+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"27c2037"}
+[2025-08-03T01:41:43.870101+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"4fc7dd1"}
+[2025-08-03T01:49:37.924848+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"a464ace"}
+[2025-08-03T01:49:40.380082+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"b4d7aa3"}
+[2025-08-03T01:49:51.278292+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"69b6972"}
+[2025-08-03T01:49:55.437331+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"c319894"}
+[2025-08-03T01:50:08.622586+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"009b247"}
+[2025-08-03T01:50:10.650145+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"ce573b4"}
+[2025-08-03T01:50:12.448553+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"f688b1f"}
+[2025-08-03T01:51:55.307126+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"76acf1b"}
+[2025-08-03T03:09:56.203348+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"220eb71"}
+[2025-08-03T03:12:50.058575+02:00] Slim-app.INFO: Conexão PDO estabelecida com sucesso. [] {"uid":"e9660cf"}

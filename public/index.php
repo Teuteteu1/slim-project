@@ -5,38 +5,41 @@ declare(strict_types=1);
 session_start();
 
 require __DIR__ . '/../vendor/autoload.php';
-// Antes que fale algo eu não pude usar di(não perunte porque)
 use Slim\Factory\AppFactory;
 use Slim\Views\TwigMiddleware;
+use Slim\Views\Twig;
 use App\Database\Connection;
+use DI\Container;
+use DI\ContainerBuilder;
 
-$app = AppFactory::create();
-
-$twig = require __DIR__ . '/../app/views.php';
-$app->add(TwigMiddleware::create($app, $twig));
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
+$containerBuilder = new ContainerBuilder();
+$containerBuilder->addDefinitions(
+    require __DIR__ . '/../app/settings.php',
+    require __DIR__ . '/../app/logger.php',
+    require __DIR__ . '/../app/database/connect.php',
+    require __DIR__ . '/../app/twig.php',
+);
+$container = $containerBuilder->build();
+AppFactory::setContainer($container);
+$app = AppFactory::create();
 
-require __DIR__ . '/../app/connection.php';
-try {
-    $conn = new Connection;
-    $pdo = $conn->getConnection();
-} catch (PDOException $e) {
-    $pdo = null;
-    $pdoError = $e->getMessage();
-    $_SESSION['flash_error'] = "Erro na conexão com sistema";
-}
 
-$createControllers = require __DIR__ . '/../app/createControllers.php';
-$controllers = $createControllers($twig, $pdo);
+$twig = $container->get(Twig::class);
+$app = AppFactory::create();
+$app->add(TwigMiddleware::create($app, $twig));
 
-$middleware = require __DIR__ . '/../app/middleware.php';
-$middleware = $middleware($pdo);
+// $createControllers = require __DIR__ . '/../app/createControllers.php';
+// $controllers = $createControllers();
+
+// $middleware = require __DIR__ . '/../app/middleware.php';
+// $middleware = $middleware($pdo);
 
 $routes = require __DIR__ .  '/../app/routes.php';
-$routes($app, $controllers, $middleware);
+$routes($app);
 
 
 $app->run();
