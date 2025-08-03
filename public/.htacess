@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Se a URL não corresponder a um arquivo real...
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# ...e não corresponder a uma pasta real...
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ...então redireciona para index.php
+RewriteRule ^ index.php [QSA,L]

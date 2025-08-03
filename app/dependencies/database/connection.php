@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Database;
+namespace App\Dependencies\Database;
 
 use PDO;
 use PDOException;

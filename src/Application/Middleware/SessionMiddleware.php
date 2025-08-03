@@ -58,6 +58,7 @@ class SessionMiddleware implements Middleware{
     public function process(Request $request, RequestHandler $handler): ResponseInterface
     {
         if(!isset($_SESSION['user_id'])){
+            $_SESSION['msg'] = 'Você não está logado';
             return (new Response())->withHeader('Location', "/")->withStatus(303);
         }
         return $handler->handle($request);

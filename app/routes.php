@@ -3,6 +3,7 @@
 declare(strict_types=1);
 use Slim\App;
 use App\Controllers\HomeController;
+use src\Application\Middleware\SessionMiddleware;
 
 
 return function(App $app, ?Array $middleware = null){

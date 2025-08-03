@@ -9,7 +9,7 @@ use Twig\Loader\FilesystemLoader;
 
 
 return [
-    'twig.template.path' => __DIR__ . '/views',
+    'twig.template.path' => __DIR__ . '/../views',
 
     FileSystemLoader::class => DI\Create(FileSystemLoader::class)->constructor(DI\Get('twig.template.path')),
     // FileSystemLoader::class => function(ContainerInterface $c) {return new FileSystemLoader($c['twig.template.path']);},

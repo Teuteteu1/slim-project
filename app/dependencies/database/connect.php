@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Database\Connection;
+use App\Dependencies\Database\Connection;
 
 return [
     Connection::class => DI\create(Connection::class)

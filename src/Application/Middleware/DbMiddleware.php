@@ -19,8 +19,8 @@ class DbMiddleware implements Middleware{
     public function __construct()
     {
         require_once __DIR__ . '/../../../app/connection.php';
-            $conn = new Connection;
-            $this->conn = $conn;
+            // $conn = new Connection;
+            // $this->conn = $conn;
             try{
                 $pdo = $conn->getConnection();
             } catch(\PDOException $e){
