@@ -11,7 +11,7 @@ use Slim\Views\Twig;
 use DI\Container;
 use DI\ContainerBuilder;
 
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../../');
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
 $containerBuilder = new ContainerBuilder();
