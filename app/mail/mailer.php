@@ -15,12 +15,13 @@ class Mailer{
     public function __construct(){
         $mailer = new PHPMailer(true);
         $mailer->isSMTP();
-        $mailer->Host       = 'smtp.gmail.com';
+        $mailer->Host       = $_ENV['MAIL_HOST'];
         $mailer->SMTPAuth   = true;
-        $mailer->Username   = 'emaildeteste40028922@gmail.com';
-        $mailer->Password   = 'gtaa hnej rkbr zmtb';
+        $mailer->Username   = $_ENV['MAIL_USERNAME'];
+        $mailer->Password   = $_ENV['MAIL_PASSWORD'];
+        $mailer->setFrom($_ENV['MAIL_FROM_ADRESS'], $_ENV['MAIL_FROM_NAME']);
         $mailer->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mailer->Port       = 587;
+        $mailer->Port       = $_ENV['MAIL_PORT'];
         $mailer->CharSet = 'UTF-8';
         $mailer->Encoding = 'base64';
         $this->mailer = $mailer;
@@ -29,8 +30,7 @@ class Mailer{
     public function send(string $usuario, string $endereco, string $assunto, string $conteudo){
         try {
             $mailer = $this->mailer;
-            // Destinatário e remetente
-            $mailer->setFrom('emaildeteste40028922@gmail.com', 'Destinatário');
+            // Destinatário
             $mailer->addAddress($endereco, $usuario);
 
             // Conteúdo
